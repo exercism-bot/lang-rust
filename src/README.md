@@ -19,11 +19,39 @@ we have a [code of
 conduct](http://contributor-covenant.org/version/1/1/0/) that applies
 to communication around the project.
 
+## Exercism's fork
+
+This is Exercism's fork of
+[@codemirror/lang-rust](https://github.com/codemirror/lang-rust). It is
+published as `@exercism/codemirror-lang-rust`, and powers the Rust editor
+on [exercism.org](https://exercism.org). Our changes live on the
+`exercism` branch. The `main` branch follows upstream.
+
+The fork adds autocompletion:
+
+- Keywords, primitive types, prelude names (such as `Option`, `Some`
+  and `Iterator`) and common `std` types (such as `HashMap`).
+- The standard macros (such as `println!`, `vec!` and `assert_eq!`), as
+  snippets.
+- Snippets for functions, structs, enums, traits, impl blocks, `if`,
+  `if let`, `match`, loops, closures and test modules.
+- Names declared in the file, where they are in scope: functions,
+  structs, enums, traits, constants, modules, `use` imports, macros,
+  generic parameters, parameters, `let` bindings (after the `let`), and
+  names bound by `for`, `match`, `if let`, `while let` and closures.
+- Fields, methods and common `std` methods after a `.`.
+- Enum variants and associated functions after `Type::` and `Self::`.
+
+Completion stays quiet inside strings and comments, and where a new
+name is being declared.
+
+Run the tests with `npm test`, after building with `npm run prepare`.
+
 ## Usage
 
 ```javascript
 import {EditorView, basicSetup} from "codemirror"
-import {rust} from "@codemirror/lang-rust"
+import {rust} from "@exercism/codemirror-lang-rust"
 
 const view = new EditorView({
   parent: document.body,
@@ -37,3 +65,15 @@ const view = new EditorView({
 @rust
 
 @rustLanguage
+
+@snippets
+
+@localCompletionSource
+
+@keywordCompletionSource
+
+@builtins
+
+@macros
+
+@commonMethods
