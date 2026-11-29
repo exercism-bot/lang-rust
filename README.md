@@ -42,10 +42,9 @@ The fork adds autocompletion:
 - Fields, methods and common `std` methods after a `.`.
 - Enum variants and associated functions after `Type::` and `Self::`.
 
-Completion stays quiet inside strings and comments, and where a new
-name is being declared.
+Completion offers nothing inside strings and comments, or where you declare a new name.
 
-Run the tests with `npm test`, after building with `npm run prepare`.
+Build with `npm run prepare`, then run the tests with `npm test`.
 
 ## Usage
 
